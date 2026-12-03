@@ -9,6 +9,7 @@ package dev.codecain.swing.commands.customize;
 import java.awt.Component;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
+import java.awt.Image;
 import javax.swing.*;
 import javax.swing.tree.*;
 
@@ -20,6 +21,10 @@ import dev.codecain.swing.commands.resource.ResourceNode;
  * Shared Swing helpers for the command customization views.
  */
 final class CustomizerUi {
+
+    private static final Icon TOGGLE_GROUP_ICON = new ImageIcon(
+            new ImageIcon(CustomizerUi.class.getResource("/icons/toggle-group.png"))
+                    .getImage().getScaledInstance(16, 16, Image.SCALE_SMOOTH));
 
     private CustomizerUi() {
     }
@@ -43,10 +48,12 @@ final class CustomizerUi {
 
                 super.getTreeCellRendererComponent(tree, value, selected, expanded, leaf, row, focus);
 
-                if (value instanceof ResourceNode node
-                        && node.getCommand() != null
-                        && node.getCommand().getIcon() != null) {
-                    setIcon(node.getCommand().getIcon());
+                if (value instanceof ResourceNode node) {
+                    if (node.getKind() == ResourceNode.Kind.TOGGLE_GROUP) {
+                        setIcon(TOGGLE_GROUP_ICON);
+                    } else if (node.getCommand() != null && node.getCommand().getIcon() != null) {
+                        setIcon(node.getCommand().getIcon());
+                    }
                 }
 
                 return this;
